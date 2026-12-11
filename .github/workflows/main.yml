@@ -23,7 +23,7 @@ jobs:
 
       - name: Extract Medha Project
         run: |
-          unzip -o Medha-Updated-Source-v1.2.zip -d project
+          unzip -o Medha-Updated-Source-v1.4.zip -d project
 
       - name: Find Gradle Project
         run: |
