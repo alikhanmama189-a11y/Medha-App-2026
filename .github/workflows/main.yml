@@ -42,11 +42,27 @@ jobs:
           chmod +x "$GRADLEW"
           echo "GRADLEW=$GRADLEW" >> "$GITHUB_ENV"
 
+      
       - name: Build Medha APK
         run: |
           cd "$(dirname "$GRADLEW")"
 
+          mkdir -p MEDHA
+
+          keytool -genkeypair -v \
+            -keystore MEDHA/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+          chmod +x gradlew
+
           ./gradlew --no-daemon assembleDebug
+          
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
